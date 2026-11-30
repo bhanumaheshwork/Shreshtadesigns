@@ -13,6 +13,8 @@ const app = express();
 app.disable('x-powered-by');
 if (process.env.TRUST_PROXY) app.set('trust proxy', process.env.TRUST_PROXY);
 
+const siteOrigin = 'https://www.shreshtadesigns.com';
+
 function linkHeaderFor(routePath) {
   const normalized = routePath === '/' ? '/' : routePath.replace(/\/?$/, '/');
   const mdPath = normalized === '/' ? '/index.md' : `${normalized}index.md`;
@@ -52,6 +54,10 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use('/api', (_req, res, next) => {
+  res.set('X-Robots-Tag', 'noindex, nofollow');
+  next();
+});
 app.use('/api/consultation', consultationRouter());
 app.use('/api/mcp', mcpRouter(root));
 app.use('/api', (_req, res) => res.status(404).set('Cache-Control', 'no-store').json({ error: 'Not found.' }));
@@ -60,6 +66,7 @@ app.use('/api', (_req, res) => res.status(404).set('Cache-Control', 'no-store').
 app.get('/.well-known/mcp/server-card.json', (_req, res) => {
   res.type('application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=300');
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   res.sendFile(join(root, '.well-known', 'mcp', 'server-card.json'), { dotfiles: 'allow' });
 });
 
@@ -68,8 +75,10 @@ app.use((req, res, next) => {
   if (req.path.endsWith('.md')) {
     const mdFile = join(root, req.path.slice(1));
     if (existsSync(mdFile)) {
+      const htmlRoute = req.path === '/index.md' ? '/' : req.path.replace(/index\.md$/, '');
       res.type('text/markdown; charset=utf-8');
       res.setHeader('Vary', 'Accept');
+      res.setHeader('Link', `<${siteOrigin}${htmlRoute}>; rel="canonical"`);
       return res.sendFile(mdFile);
     }
   }
@@ -98,7 +107,10 @@ app.use(express.static(root, {
     }
   },
 }));
-app.use((_req, res) => res.status(404).set('Cache-Control', 'no-store').sendFile(join(root, '404.html')));
+app.use((_req, res) => res.status(404).set({
+  'Cache-Control': 'no-store',
+  'X-Robots-Tag': 'noindex, nofollow',
+}).sendFile(join(root, '404.html')));
 
 const port = Number(process.env.PORT ?? 3000);
 app.listen(port, '0.0.0.0', () => console.log(`Shreshta Designs listening on port ${port}`));

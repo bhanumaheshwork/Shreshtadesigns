@@ -12,7 +12,7 @@ import {
   STORY_PHOTO_URL,
   STORY_PORTRAIT_LINES,
 } from '../data/studioContent';
-import { ceremonyServiceHref, type StudioPageLink } from '../data/siteNavigation';
+import { ceremonyAlbumHref, ceremonyServiceHref, SERVICES_HREF, type StudioPageLink } from '../data/siteNavigation';
 import { ConsultationForm } from './ConsultationForm';
 import { PlanningFaqAccordion } from './PlanningFaqAccordion';
 import { SiteNavigation } from './SiteNavigation';
@@ -118,6 +118,9 @@ function Experiences({ title }: { title: string }) {
           <div><dt>Ceremonies</dt><dd>Five distinct formats</dd></div>
           <div><dt>Studio</dt><dd>Hyderabad, Telangana</dd></div>
         </dl>
+        <a className="studio-page__text-link" href={SERVICES_HREF}>
+          Explore wedding planning &amp; ceremony services <ArrowRight size={16} aria-hidden="true" />
+        </a>
       </StudioIntro>
       <section className="studio-page__section" aria-labelledby="experience-design">
         <h2 id="experience-design">Designing the experience</h2>
@@ -153,6 +156,16 @@ function Celebrations({ title }: { title: string }) {
           </a>
         ))}
       </div>
+      <section className="studio-page__section" aria-labelledby="celebration-albums">
+        <h2 id="celebration-albums">Explore ceremony photo albums</h2>
+        <div className="studio-page__facts">
+          {CEREMONY_SLIDES.map(({ id, name }) => (
+            <a className="studio-page__text-link" href={ceremonyAlbumHref(id)} key={id}>
+              {name} Album <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      </section>
     </>
   );
 }

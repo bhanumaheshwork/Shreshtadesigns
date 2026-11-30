@@ -148,6 +148,45 @@ export const CeremonyAlbumPage: React.FC<CeremonyAlbumPageProps> = ({
           sections={sections}
           onImageClick={(_img, idx) => setLightboxIndex(idx)}
         />
+
+        <section
+          className="ceremony-album__editorial"
+          aria-labelledby="album-design-overview"
+        >
+          <div className="ceremony-page__details">
+            <div>
+              <h2 id="album-design-overview">{slide.service.subtitle}</h2>
+              <p className="ceremony-page__lead">
+                Designed by {BRAND_NAME} in Hyderabad for intimate gatherings and destination celebrations across India. Palette: {slide.album.paletteName}.
+              </p>
+              <a className="ceremony-page__album-link" href={ceremonyServiceHref(slide.id)}>
+                View {slide.name} Planning Details
+                <ArrowRight size={17} aria-hidden="true" />
+              </a>
+            </div>
+            <div>
+              <h3>What we design</h3>
+              <ul className="ceremony-page__highlights">
+                {slide.service.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="ceremony-page__timeline">
+            <h3>Signature celebration moments</h3>
+            <ol>
+              {slide.album.moments.map((moment) => (
+                <li key={moment.time}>
+                  <p>{moment.time}</p>
+                  <h4>{moment.title}</h4>
+                  <p>{moment.detail}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
       </main>
 
       <footer className="ceremony-album__footer">

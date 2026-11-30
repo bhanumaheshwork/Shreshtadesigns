@@ -110,7 +110,7 @@
 .ceremony-page h1,
 .ceremony-page h2,
 .ceremony-page h3,
-.services-page .ceremony-page__timeline h4,
+.ceremony-page__timeline h4,
 .ceremony-inquiry :is(h2, h3) {
   font-family: var(--ceremony-serif);
   color: var(--ceremony-burgundy);
@@ -125,7 +125,8 @@
 }
 
 .ceremony-page h2,
-.services-page :is(.ceremony-page__details, .ceremony-page__timeline) h3 {
+.services-page :is(.ceremony-page__details, .ceremony-page__timeline) h3,
+.ceremony-album__editorial :is(.ceremony-page__details, .ceremony-page__timeline) h3 {
   font-size: clamp(36px, 4.5vw, 63px);
   letter-spacing: -0.025em;
 }
@@ -239,7 +240,7 @@
   color: var(--ceremony-muted);
 }
 
-.services-page .ceremony-page__timeline li h4 {
+.ceremony-page__timeline li h4 {
   margin: 10px 0;
 }
 
@@ -374,6 +375,11 @@
 .ceremony-album__intro .ceremony-page__lead {
   max-width: 58ch;
   margin-inline: auto;
+}
+
+.ceremony-album__editorial {
+  margin-top: clamp(44px, 6vw, 88px);
+  border-top: 1px solid var(--ceremony-rule);
 }
 
 .ceremony-album__footer {
