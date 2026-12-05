@@ -870,12 +870,12 @@ export const ShreshtaLandingPage: React.FC<ShreshtaLandingPageProps> = ({
               <picture className="hall">
                 <source
                   media={PHONE_PORTRAIT_LAYOUT}
-                  srcSet="/assets/aistudio/golden-pavilion-portrait.webp"
+                  srcSet="/src/assets/images/golden-pavilion-portrait.webp"
                   width={900}
                   height={1600}
                 />
                 <img
-                  src="/assets/aistudio/golden-pavilion.webp"
+                  src="/src/assets/images/golden-pavilion.webp"
                   alt="Golden carved mandap with hanging flower garlands and a lantern-lit herringbone aisle"
                   width={1672}
                   height={941}

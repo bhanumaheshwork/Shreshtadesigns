@@ -65,9 +65,6 @@ export default defineConfig(() => {
           copy('src/assets/images', 'src/assets/images', (source) =>
             !/^(?:mountain_sunset_vista_|serene_alpine_blue_vista_).+\.jpg$/.test(path.basename(source)),
           );
-          copy('public/assets/aistudio/golden-pavilion.webp', 'assets/aistudio/golden-pavilion.webp');
-          copy('public/assets/aistudio/golden-pavilion-portrait.webp', 'assets/aistudio/golden-pavilion-portrait.webp');
-          copy('public/assets/aistudio/shreshta-logo.webp', 'assets/aistudio/shreshta-logo.webp');
         },
       },
     ],
